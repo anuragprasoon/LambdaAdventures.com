@@ -12,7 +12,7 @@ import Hero from "@/components/Hero";
 import PopUp from "@/components/popup";
 import AOS from "aos";
 import 'aos/dist/aos.css'
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import PhotoGallery from '../components/PhotoGallery';
 import FAQ from '../components/Faq';
 import CategorySection from '../components/CategorySection';
@@ -48,124 +48,18 @@ const testimonials = [{
   location: "Ranchi, India"
 }];
 
-const upcomingTreks = [{
-    "id": 111,
-    "created_at": "2025-05-16T18:26:59.463123+00:00",
-    "title": "Chandrashila Trek",
-    "type": "Trek",
-    "status": null,
-    "imageSrc": "https://lambdaadventures.com/wp-content/uploads/2024/03/Chandrashila-Trek-800x600.jpg",
-    "location": "Uttarakhand",
-    "duration": "3 Days",
-    "difficulty": "Easy–Moderate",
-    "altitude": "12100 Ft",
-    "distance": "9Km",
-    "price": "₹9500",
-    "description": null,
-    "itinerary": null,
-    "inclusions": null,
-    "exclusions": null,
-    "images": null,
-    "youtube": null,
-    "mapurl": null,
-    "slots": null
-},
-{
-  "id":110,
-  "imageSrc": "https://res.cloudinary.com/dibrmj6nh/image/upload/v1745909231/Chandratal-Trek_iudmmv.webp",
-  "title": "Chandratal Trek",
-  "location": "Himachal Pradesh",
-  "dates": "10 May - 14 May",
-  "duration": "4 Days",
-  "distance": "80 km",
-  "difficulty": "Moderate",
+const upcomingTrekIds = [111, 110, 109, 77, 78];
+const trendingTrekIds = [79, 80, 81, 82, 83];
 
-},
-{
-  "id":109,
-  "imageSrc": "https://res.cloudinary.com/dibrmj6nh/image/upload/v1745909234/Deoriatal-Chandrashila-Trek_yjt3oi.webp",
-  "title": "Deoriatal Chandrashila Trek",
-  "location": "Uttarakhand",
-  "dates": "10 May - 16 May",
-  "duration": "6 Days",
-  "distance": "32 km",
-  "difficulty": "Easy to Moderate",
-
-},
-{
-  "id":77,
-  "imageSrc": "https://res.cloudinary.com/dibrmj6nh/image/upload/v1745905007/brahmatal_xh3yar.webp",
-  "title": "Brahma Tal Trek",
-  "location": "Uttarakhand",
-  "dates": "10 May - 16 May",
-  "duration": "6 Days",
-  "distance": "30 km",
-  "difficulty": "Easy to Moderate",
-
-},
-{
-  "id":78,
-  "imageSrc": "https://res.cloudinary.com/dibrmj6nh/image/upload/v1745905042/ali-bugyal_ipylmr.webp",
-  "title": "Ali Bedni Bugyal Trek",
-  "location": "Uttarakhand",
-  "dates": "May to June & September to October",
-  "duration": "6 Days",
-  "distance": "35 km",
-  "difficulty": "Easy to Moderate",
-  "locationIconSrc": "https://cdn.builder.io/api/v1/image/assets/TEMP/c78b42c43ac18291961706e53a80daf2860c05cd",
+interface TrekRecord {
+  id: number;
+  imageSrc: string;
+  title: string;
+  location: string;
+  duration: string;
+  distance: string;
+  difficulty: string;
 }
-];
-
-const popularTreks = [{
-  "id":79,
-  "imageSrc": "https://res.cloudinary.com/dibrmj6nh/image/upload/v1745905052/Everest-Base-Camp_exwewg.webp",
-  "title": "Everest Base Camp Trek",
-  "location": "Nepal",
-  "dates": "10 May - 16 May",
-  "duration": "16 Days",
-  "distance": "130 km",
-  "difficulty": "Difficult",
-},
-{
-  "id":80,
-  "imageSrc": "https://res.cloudinary.com/dibrmj6nh/image/upload/v1745905140/bali-pass_c7wakm.webp",
-  "title": "Bali Pass",
-  "location": "Uttarakhand",
-  "dates": "10 May - 18 May",
-  "duration": "8 Days",
-  "distance": "66 km",
-  "difficulty": "Difficult",
-},
-{
-  "id":81,
-  "imageSrc": "https://res.cloudinary.com/dibrmj6nh/image/upload/v1745905148/beas-kund_bbmw24.webp",
-  "title": "Beas Kund",
-  "location": "Himachal Pradesh",
-  "dates": "10 May - 14 May",
-  "duration": "4 Days",
-  "distance": "15 km",
-  "difficulty": "Easy to Moderate",
-},
-{
-  "id":82,
-  "imageSrc": "https://res.cloudinary.com/dibrmj6nh/image/upload/v1745905887/bhrigu-lake_lc3o4l.webp",
-  "title": "Bhrigu Lake Trek",
-  "location": "Himachal Pradesh",
-  "dates": "10 May - 14 May",
-  "duration": "4 Days",
-  "distance": "10 km",
-  "difficulty": "Moderate",
-},
-{
-  "id":83,
-  "imageSrc": "https://res.cloudinary.com/dibrmj6nh/image/upload/v1745909314/buran-ghati_laaalk.webp",
-  "title": "Buran Ghati Trek",
-  "location": "Himachal Pradesh",
-  "dates": "10 May - 18 May",
-  "duration": "8 Days",
-  "distance": "65 Kms",
-  "difficulty": "Moderate to Difficult",
-}];
 
 const features = [{
   iconSrc: "/Note.json",
@@ -186,9 +80,62 @@ const features = [{
 }];
 
 export default function Home() {
+  const [upcomingTreks, setUpcomingTreks] = useState<TrekRecord[]>([]);
+  const [trendingTreks, setTrendingTreks] = useState<TrekRecord[]>([]);
+  const [treksLoading, setTreksLoading] = useState(true);
+  const [treksError, setTreksError] = useState<string | null>(null);
+
   useEffect(()=>{
   AOS.init();
 },[]) 
+
+  useEffect(() => {
+    let isMounted = true;
+
+    async function fetchTreksByIds(ids: number[]): Promise<TrekRecord[]> {
+      return Promise.all(ids.map(async (id) => {
+        const response = await fetch(`/api/trips/${id}`);
+        if (!response.ok) {
+          throw new Error(`Failed to fetch trek ${id}: ${response.status}`);
+        }
+
+        const trek: TrekRecord = await response.json();
+        if (!trek || trek.id !== id) {
+          throw new Error(`The trips API returned invalid data for trek ${id}.`);
+        }
+
+        return trek;
+      }));
+    }
+
+    async function fetchHomepageTreks() {
+      try {
+        const [upcoming, trending] = await Promise.all([
+          fetchTreksByIds(upcomingTrekIds),
+          fetchTreksByIds(trendingTrekIds),
+        ]);
+
+        if (isMounted) {
+          setUpcomingTreks(upcoming);
+          setTrendingTreks(trending);
+        }
+      } catch (error) {
+        console.error("Failed to load homepage treks:", error);
+        if (isMounted) {
+          setTreksError("Unable to load treks right now. Please try again later.");
+        }
+      } finally {
+        if (isMounted) {
+          setTreksLoading(false);
+        }
+      }
+    }
+
+    void fetchHomepageTreks();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   return (
     <>
@@ -203,8 +150,16 @@ export default function Home() {
       <div className="px-[6%]">
       <Hero/>
       <CategorySection />
-      <TrekSection title="Upcoming" treks={upcomingTreks} />
-      <TrekSection title="Popular" treks={popularTreks} />
+      {treksLoading ? (
+        <p className="py-6 text-center text-gray-500" aria-live="polite">Loading treks...</p>
+      ) : treksError ? (
+        <p className="py-6 text-center text-red-600" role="alert">{treksError}</p>
+      ) : (
+        <>
+          <TrekSection title="Upcoming" treks={upcomingTreks} />
+          <TrekSection title="Trending" treks={trendingTreks} />
+        </>
+      )}
        <div>
         <h1 className="text-[rgba(1,124,109,1)] text-4xl font-bold leading-none text-center max-md:max-w-full max-md:text-[28px] mt-10" data-aos="slide-right">
           Our Travel Stories

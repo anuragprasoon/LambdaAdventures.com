@@ -32,7 +32,13 @@ const TrekCard: React.FC<TrekCardProps> = ({
   AOS.init();
 },[]);
 
-  return <div className="min-w-60 w-[302px] rounded-lg will-change-scroll" data-aos="fade-up">
+  return <div className="relative min-w-60 w-[302px] rounded-lg will-change-scroll" data-aos="fade-up">
+      <Link
+        href={`/trek/${idkey}`}
+        aria-label={`View ${title} trek`}
+        className="absolute inset-0 z-0 rounded-lg"
+      />
+      <div className="relative z-10 pointer-events-none">
       <img src={imageSrc} alt={title} className="aspect-[1.06] w-[302px] max-w-full rounded-xl object-cover" />
       <div className="w-full text-sm text-[#717171] font-medium leading-none mt-3">
         <div className="flex w-full flex-col">
@@ -55,12 +61,13 @@ const TrekCard: React.FC<TrekCardProps> = ({
           </div>
         </div>
       </div>
-      <div className="flex w-full justify-center mt-3 p-[1px] gap-1">
-        <Link href="tel:+919065550642" className="self-stretch h-full">
+      </div>
+      <div className="relative z-20 flex w-full justify-center mt-3 p-[1px] gap-1">
+        <Link href="tel:+919065550642" className="self-stretch h-full pointer-events-auto">
         <button className=" min-h-[49px] gap-[3px] text-base text-[rgba(1,104,89,1)] font-bold leading-loose mt-3 px-4 py-3  rounded-xl  hover:bg-[rgba(1,104,89,1)] outline-1 outline-[rgba(1,104,89,1)] hover:text-white transition-colors">
         <CallIcon/> </button>
       </Link>
-      <Link href={`/trek/${idkey}`} className="self-stretch w-full">
+      <Link href={`/trek/${idkey}`} className="self-stretch w-full pointer-events-auto">
       <button className="self-stretch bg-[rgba(1,124,109,1)] min-h-[49px] w-full gap-[3px] text-base text-white font-bold leading-loose mt-3 px-[26px] py-3 rounded-xl max-md:px-5 hover:bg-[rgba(1,104,89,1)] transition-colors">
         Book Now</button>
       </Link>
