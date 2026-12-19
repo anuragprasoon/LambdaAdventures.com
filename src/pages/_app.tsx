@@ -8,6 +8,7 @@ import { useRouter } from 'next/router';
 import { useState, useEffect } from "react";
 import { DotLottieReact } from "@lottiefiles/dotlottie-react";
 import mixpanel from "mixpanel-browser";
+import PopUp from "@/components/popup";
 
 const urbanist = Urbanist({
   subsets: ['latin'],
@@ -61,6 +62,7 @@ mixpanel.init('8a7aa3118ae6015d25d83c8b52fd9695', {
     )}
   <Header/>
   <Component {...pageProps}/>
+  <PopUp/>
   <Footer/>
   </main>);
 }

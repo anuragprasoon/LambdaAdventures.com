@@ -9,7 +9,6 @@ import AdventureCallout from "@/components/AdventureCallout";
 import TrekSection from "@/components/TrekSection";
 import FeaturesSection from "@/components/FeatureSection";
 import Hero from "@/components/Hero";
-import PopUp from "@/components/popup";
 import AOS from "aos";
 import 'aos/dist/aos.css'
 import { useEffect } from "react";
@@ -268,7 +267,6 @@ You drop the destination, we’ll handle the rest, <text className="font-bold">n
           <img src="/Whatsapp.webp" className="w-[50px] hover:w-[90px]"/>
         </a>
       </div>
-      <PopUp/>
     </>
   );
 }
